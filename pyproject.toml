@@ -1,0 +1,22 @@
+[project]
+name = "company-knowledge-base"
+version = "1.0.0"
+description = "Enterprise Retrieval-Augmented Generation (RAG) knowledge base"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 110
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

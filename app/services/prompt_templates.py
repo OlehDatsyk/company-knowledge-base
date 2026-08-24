@@ -3,7 +3,7 @@ Prompt engineering templates.
 
 Centralizes all prompt construction so tone, grounding rules, and citation
 formatting can be tuned in one place. Kept as plain functions rather than a
-templating engine — the prompts are short and don't need Jinja-level power.
+templating engine - the prompts are short and don't need Jinja-level power.
 """
 from __future__ import annotations
 

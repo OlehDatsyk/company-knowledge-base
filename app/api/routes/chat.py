@@ -2,10 +2,10 @@
 Conversational RAG endpoints.
 
 Provides:
-  - POST /chat            — full (non-streaming) grounded answer
-  - POST /chat/stream      — Server-Sent Events streaming answer
-  - GET  /chat/{session_id} — retrieve conversation history
-  - DELETE /chat/{session_id} — clear a conversation session
+  - POST /chat            - full (non-streaming) grounded answer
+  - POST /chat/stream      - Server-Sent Events streaming answer
+  - GET  /chat/{session_id} - retrieve conversation history
+  - DELETE /chat/{session_id} - clear a conversation session
 
 Conversation memory is threaded through so multi-turn follow-up questions
 ("what about last quarter?") resolve correctly against prior context.

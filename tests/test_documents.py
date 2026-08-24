@@ -3,7 +3,7 @@ Integration tests for the document library endpoints.
 
 Tests that do not require calling the OpenAI API (validation, listing,
 not-found handling) run against the real app. Tests that would require
-embeddings are intentionally excluded here — see README's "Testing"
+embeddings are intentionally excluded here - see README's "Testing"
 section for how to run the full end-to-end suite with a real API key.
 """
 from __future__ import annotations

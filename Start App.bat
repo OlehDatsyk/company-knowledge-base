@@ -1,14 +1,14 @@
 @echo off
 REM ============================================================================
-REM  Company Knowledge Base — Windows Startup Script
+REM  Company Knowledge Base - Windows Startup Script
 REM  Double-click this file to set up (if needed) and launch the application.
 REM ============================================================================
 setlocal enabledelayedexpansion
 title Company Knowledge Base
 
-echo ============================================================
-echo   Company Knowledge Base - Enterprise RAG Platform
-echo ============================================================
+echo ==============================================================================
+echo   Company Knowledge Base - Enterprise RAG Platform (Was made by Oleh Datsyk)
+echo ==============================================================================
 echo.
 
 REM ---------------------------------------------------------------------

@@ -4,7 +4,7 @@ Conversation memory repository.
 Stores recent chat turns per session in-process. This is intentionally an
 in-memory store (a `dict` guarded by a lock) rather than a database table:
 conversation memory is short-lived, high-churn, and not part of the durable
-knowledge base — a good fit for process memory in a single-instance
+knowledge base - a good fit for process memory in a single-instance
 deployment. For multi-instance deployments, swap this for a Redis-backed
 implementation behind the same interface.
 """

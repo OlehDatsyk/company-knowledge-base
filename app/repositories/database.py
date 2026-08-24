@@ -3,7 +3,7 @@ SQLAlchemy engine/session setup and ORM table definitions.
 
 Uses SQLite by default (zero external dependencies, file-based, perfect for
 a self-contained enterprise demo) while remaining compatible with PostgreSQL
-if `DATABASE_URL` is pointed at a Postgres instance — the ORM layer does not
+if `DATABASE_URL` is pointed at a Postgres instance - the ORM layer does not
 use any SQLite-specific features.
 """
 from __future__ import annotations

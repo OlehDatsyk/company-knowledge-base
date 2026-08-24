@@ -45,7 +45,7 @@ class RetrievalService:
     def to_citations(results: list[tuple[DocumentChunk, float]]) -> list[Citation]:
         citations: list[Citation] = []
         for chunk, score in results:
-            snippet = chunk.text[:280] + ("…" if len(chunk.text) > 280 else "")
+            snippet = chunk.text[:280] + ("..." if len(chunk.text) > 280 else "")
             citations.append(
                 Citation(
                     document_id=chunk.document_id,

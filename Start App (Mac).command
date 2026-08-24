@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Company Knowledge Base — macOS Startup Script
+#  Company Knowledge Base - macOS Startup Script
 #  Double-click this file in Finder to set up (if needed) and launch the app.
 #  (If macOS blocks it: right-click -> Open, then confirm "Open".)
 # =============================================================================
@@ -15,9 +15,9 @@ RED='\033[0;31m'
 BOLD='\033[1m'
 RESET='\033[0m'
 
-echo "============================================================"
-echo "  Company Knowledge Base - Enterprise RAG Platform"
-echo "============================================================"
+echo "=============================================================================="
+echo "  Company Knowledge Base - Enterprise RAG Platform (Was made by Oleh Datsyk)"
+echo "=============================================================================="
 echo
 
 fail() {

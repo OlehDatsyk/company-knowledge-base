@@ -5,7 +5,7 @@
 
 ## Overview
 Employees may work remotely up to 3 days per week, subject to manager approval.
-Core collaboration hours are 10:00–15:00 in the employee's local timezone.
+Core collaboration hours are 10:00-15:00 in the employee's local timezone.
 
 ## Eligibility
 - Must have completed the 90-day onboarding period.

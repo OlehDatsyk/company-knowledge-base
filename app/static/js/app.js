@@ -1,5 +1,5 @@
 /**
- * Company Knowledge Base — Dashboard frontend.
+ * Company Knowledge Base - Dashboard frontend.
  *
  * Vanilla JS, no build step required (kept dependency-free intentionally
  * so the repository stays small and the app runs by opening one URL).
@@ -33,8 +33,12 @@
       item.addEventListener("click", () => {
         navItems.forEach((n) => n.classList.remove("active"));
         item.classList.add("active");
-        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-        document.getElementById(`tab-${item.dataset.tab}`).classList.add("active");
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .getElementById(`tab-${item.dataset.tab}`)
+          .classList.add("active");
         if (item.dataset.tab === "library") loadDocuments();
       });
     });
@@ -50,11 +54,17 @@
       const res = await fetch(`${API_BASE}/health`);
       const data = await res.json();
       pill.className = "status-pill ok";
-      text.textContent = data.openai_configured ? "Online" : "Online (no API key)";
+      text.textContent = data.openai_configured
+        ? "Online"
+        : "Online (no API key)";
 
-      document.getElementById("stat-documents").textContent = data.documents_indexed;
-      document.getElementById("stat-model").textContent = data.version ? "Configured" : "—";
-      document.getElementById("stat-vector").textContent = data.vector_store_ready ? "Ready" : "Empty";
+      document.getElementById("stat-documents").textContent =
+        data.documents_indexed;
+      document.getElementById("stat-model").textContent = data.version
+        ? "Configured"
+        : "-";
+      document.getElementById("stat-vector").textContent =
+        data.vector_store_ready ? "Ready" : "Empty";
     } catch (err) {
       pill.className = "status-pill error";
       text.textContent = "Offline";
@@ -85,11 +95,14 @@
       e.preventDefault();
       dropzone.classList.add("drag-over");
     });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag-over"));
+    dropzone.addEventListener("dragleave", () =>
+      dropzone.classList.remove("drag-over"),
+    );
     dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropzone.classList.remove("drag-over");
-      if (e.dataTransfer.files.length) uploadFile(e.dataTransfer.files[0], status, onDone);
+      if (e.dataTransfer.files.length)
+        uploadFile(e.dataTransfer.files[0], status, onDone);
     });
     input.addEventListener("change", () => {
       if (input.files.length) uploadFile(input.files[0], status, onDone);
@@ -98,12 +111,15 @@
   }
 
   async function uploadFile(file, statusEl, onDone) {
-    statusEl.innerHTML = `<span class="muted">Uploading &amp; indexing "${escapeHtml(file.name)}"…</span>`;
+    statusEl.innerHTML = `<span class="muted">Uploading &amp; indexing "${escapeHtml(file.name)}"...</span>`;
     const formData = new FormData();
     formData.append("file", file);
 
     try {
-      const res = await fetch(`${API_BASE}/documents`, { method: "POST", body: formData });
+      const res = await fetch(`${API_BASE}/documents`, {
+        method: "POST",
+        body: formData,
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "Upload failed");
       statusEl.innerHTML = `<span class="success">✓ ${escapeHtml(data.message)}</span>`;
@@ -119,7 +135,7 @@
   // ------------------------------------------------------------------
   async function loadDocuments() {
     const tbody = document.getElementById("doc-table-body");
-    tbody.innerHTML = `<tr><td colspan="7" class="muted">Loading…</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="muted">Loading...</td></tr>`;
     try {
       const res = await fetch(`${API_BASE}/documents`);
       const data = await res.json();
@@ -138,7 +154,7 @@
           <td>${formatBytes(doc.size_bytes)}</td>
           <td>${formatDate(doc.uploaded_at)}</td>
           <td><button class="icon-button" data-delete="${doc.id}">Delete</button></td>
-        </tr>`
+        </tr>`,
         )
         .join("");
 
@@ -153,7 +169,9 @@
   async function deleteDocument(id) {
     if (!confirm("Delete this document? This cannot be undone.")) return;
     try {
-      const res = await fetch(`${API_BASE}/documents/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API_BASE}/documents/${id}`, {
+        method: "DELETE",
+      });
       if (!res.ok) throw new Error("Delete failed");
       loadDocuments();
       refreshStats();
@@ -163,72 +181,80 @@
   }
 
   function initReindex() {
-    document.getElementById("reindex-button").addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      btn.disabled = true;
-      btn.textContent = "Reindexing…";
-      try {
-        const res = await fetch(`${API_BASE}/documents/reindex`, { method: "POST" });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Reindex failed");
-        alert(
-          `Reindex complete: ${data.documents_processed} documents, ${data.chunks_indexed} chunks (${data.duration_seconds}s)` +
-            (data.failed_documents.length ? `\nFailed: ${data.failed_documents.join(", ")}` : "")
-        );
-        loadDocuments();
-        refreshStats();
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Reindex All Documents";
-      }
-    });
+    document
+      .getElementById("reindex-button")
+      .addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        btn.textContent = "Reindexing...";
+        try {
+          const res = await fetch(`${API_BASE}/documents/reindex`, {
+            method: "POST",
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Reindex failed");
+          alert(
+            `Reindex complete: ${data.documents_processed} documents, ${data.chunks_indexed} chunks (${data.duration_seconds}s)` +
+              (data.failed_documents.length
+                ? `\nFailed: ${data.failed_documents.join(", ")}`
+                : ""),
+          );
+          loadDocuments();
+          refreshStats();
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Reindex All Documents";
+        }
+      });
   }
 
   // ------------------------------------------------------------------
   // Semantic search
   // ------------------------------------------------------------------
   function initSearch() {
-    document.getElementById("search-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const query = document.getElementById("search-input").value.trim();
-      if (!query) return;
+    document
+      .getElementById("search-form")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const query = document.getElementById("search-input").value.trim();
+        if (!query) return;
 
-      const resultsEl = document.getElementById("search-results");
-      const metaEl = document.getElementById("search-meta");
-      resultsEl.innerHTML = `<p class="muted">Searching…</p>`;
+        const resultsEl = document.getElementById("search-results");
+        const metaEl = document.getElementById("search-meta");
+        resultsEl.innerHTML = `<p class="muted">Searching...</p>`;
 
-      try {
-        const res = await fetch(`${API_BASE}/search`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Search failed");
+        try {
+          const res = await fetch(`${API_BASE}/search`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Search failed");
 
-        metaEl.textContent = `${data.total_results} results in ${data.duration_ms}ms`;
-        if (!data.results.length) {
-          resultsEl.innerHTML = `<p class="muted">No relevant results found.</p>`;
-          return;
-        }
-        resultsEl.innerHTML = data.results
-          .map(
-            (r) => `
+          metaEl.textContent = `${data.total_results} results in ${data.duration_ms}ms`;
+          if (!data.results.length) {
+            resultsEl.innerHTML = `<p class="muted">No relevant results found.</p>`;
+            return;
+          }
+          resultsEl.innerHTML = data.results
+            .map(
+              (r) => `
           <div class="search-result-card">
             <div class="meta">
               <span>${escapeHtml(r.document_filename)} · chunk #${r.chunk_index}</span>
               <span class="score">${(r.relevance_score * 100).toFixed(1)}%</span>
             </div>
             <div class="text">${escapeHtml(r.text)}</div>
-          </div>`
-          )
-          .join("");
-      } catch (err) {
-        resultsEl.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
-      }
-    });
+          </div>`,
+            )
+            .join("");
+        } catch (err) {
+          resultsEl.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+        }
+      });
   }
 
   // ------------------------------------------------------------------
@@ -254,8 +280,8 @@
     citations.forEach((c, i) => {
       const chip = document.createElement("div");
       chip.className = "citation-chip";
-      chip.innerHTML = `<b>[Source ${i + 1}]</b> ${escapeHtml(c.document_filename)} — ${escapeHtml(
-        c.snippet
+      chip.innerHTML = `<b>[Source ${i + 1}]</b> ${escapeHtml(c.document_filename)} - ${escapeHtml(
+        c.snippet,
       )}`;
       wrap.appendChild(chip);
     });
@@ -281,20 +307,24 @@
       }
     });
 
-    document.getElementById("chat-clear").addEventListener("click", async () => {
-      if (currentSessionId) {
-        await fetch(`${API_BASE}/chat/${currentSessionId}`, { method: "DELETE" });
-      }
-      currentSessionId = null;
-      document.getElementById("chat-messages").innerHTML = `
+    document
+      .getElementById("chat-clear")
+      .addEventListener("click", async () => {
+        if (currentSessionId) {
+          await fetch(`${API_BASE}/chat/${currentSessionId}`, {
+            method: "DELETE",
+          });
+        }
+        currentSessionId = null;
+        document.getElementById("chat-messages").innerHTML = `
         <div class="chat-empty">
           <p>Conversation cleared. Ask a new question.</p>
         </div>`;
-    });
+      });
   }
 
   async function sendChatOnce(message) {
-    const bubble = appendMessage("assistant", "Thinking…");
+    const bubble = appendMessage("assistant", "Thinking...");
     try {
       const res = await fetch(`${API_BASE}/chat`, {
         method: "POST",
@@ -393,7 +423,11 @@
 
   function formatDate(iso) {
     const d = new Date(iso);
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    return d.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
   }
 
   // ------------------------------------------------------------------
@@ -402,8 +436,18 @@
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initTabs();
-    initUpload("dropzone-dashboard", "file-input-dashboard", "upload-status-dashboard", loadDocuments);
-    initUpload("dropzone-library", "file-input-library", "upload-status-library", loadDocuments);
+    initUpload(
+      "dropzone-dashboard",
+      "file-input-dashboard",
+      "upload-status-dashboard",
+      loadDocuments,
+    );
+    initUpload(
+      "dropzone-library",
+      "file-input-library",
+      "upload-status-library",
+      loadDocuments,
+    );
     initReindex();
     initSearch();
     initChat();

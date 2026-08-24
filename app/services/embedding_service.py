@@ -25,7 +25,7 @@ class EmbeddingService:
     on first actual use, rather than at `__init__` time. This lets the rest
     of the application (health checks, listing documents, serving the
     dashboard) start up and respond normally even before an API key has been
-    configured — the `ConfigurationError` is only raised when an operation
+    configured - the `ConfigurationError` is only raised when an operation
     that truly needs embeddings (indexing or search) is attempted.
     """
 

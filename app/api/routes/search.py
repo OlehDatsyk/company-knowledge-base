@@ -1,7 +1,7 @@
 """
 Semantic search endpoint.
 
-Retrieval-only endpoint (no generation) — useful for demonstrating pure
+Retrieval-only endpoint (no generation) - useful for demonstrating pure
 vector search / embedding relevance independent of the LLM, and for
 power-users who want raw source snippets.
 """
@@ -24,7 +24,7 @@ def semantic_search(
     settings: Settings = Depends(get_settings),
 ) -> SearchResponse:
     """Return the most semantically relevant chunks for a query, without
-    invoking the language model — pure embedding-based retrieval."""
+    invoking the language model - pure embedding-based retrieval."""
     top_k = request.top_k or settings.top_k_results
     results, duration_ms = retrieval_service.retrieve(request.query, top_k)
 

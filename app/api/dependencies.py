@@ -3,7 +3,7 @@ Dependency injection composition root.
 
 Builds and caches every service/repository singleton used by the API layer.
 FastAPI's `Depends` calls these factory functions, which in turn depend on
-each other explicitly — a lightweight manual DI container appropriate for
+each other explicitly - a lightweight manual DI container appropriate for
 an application of this size (avoids pulling in a full DI framework).
 """
 from __future__ import annotations

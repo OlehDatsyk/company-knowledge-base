@@ -10,7 +10,7 @@ Wraps a LangChain FAISS vector store persisted to disk. Provides:
   - `rebuild`: full reindex from a fresh set of chunks
 
 FAISS is used because it is lightweight, has no external server dependency,
-and persists to a small set of local files — a good fit for a self-contained,
+and persists to a small set of local files - a good fit for a self-contained,
 <25 MB-footprint repository.
 """
 from __future__ import annotations

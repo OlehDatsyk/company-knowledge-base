@@ -1,195 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Company Knowledge Base — Enterprise RAG</title>
-  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/static/css/style.css" />
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <img src="/static/img/logo.svg" alt="" class="brand-logo" />
-        <div>
-          <div class="brand-name">Knowledge Base</div>
-          <div class="brand-sub">Enterprise RAG Platform</div>
-        </div>
-      </div>
-
-      <nav class="nav">
-        <button class="nav-item active" data-tab="dashboard">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-          Dashboard
-        </button>
-        <button class="nav-item" data-tab="chat">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4zm0-2a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4z"/></svg>
-          Ask Knowledge Base
-        </button>
-        <button class="nav-item" data-tab="search">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19l-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
-          Semantic Search
-        </button>
-        <button class="nav-item" data-tab="library">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z"/></svg>
-          Knowledge Library
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-          <span>Toggle theme</span>
-        </button>
-        <div id="status-pill" class="status-pill" title="System status">
-          <span class="dot"></span>
-          <span id="status-text">Checking…</span>
-        </div>
-      </div>
-    </aside>
-
-    <main class="content">
-      <!-- Dashboard -->
-      <section id="tab-dashboard" class="tab active">
-        <header class="tab-header">
-          <h1>Dashboard</h1>
-          <p>Overview of your organization's knowledge base.</p>
-        </header>
-
-        <div class="stat-grid">
-          <div class="stat-card">
-            <div class="stat-value" id="stat-documents">0</div>
-            <div class="stat-label">Documents Indexed</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-chunks">0</div>
-            <div class="stat-label">Total Chunks</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-model">—</div>
-            <div class="stat-label">Generation Model</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="stat-vector">—</div>
-            <div class="stat-label">Vector Store</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Knowledge Base - Enterprise RAG</title>
+    <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="/static/img/logo.svg" alt="" class="brand-logo" />
+          <div>
+            <div class="brand-name">Knowledge Base</div>
+            <div class="brand-sub">Enterprise RAG Platform</div>
           </div>
         </div>
 
-        <div class="panel">
-          <h2>RAG Pipeline</h2>
-          <div class="pipeline">
-            <div class="pipeline-step"><span>1</span>Loader</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step"><span>2</span>Chunker</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step"><span>3</span>Embeddings</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step"><span>4</span>Indexer</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step"><span>5</span>Retriever</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step"><span>6</span>Generator</div>
-            <div class="pipeline-arrow">→</div>
-            <div class="pipeline-step final"><span>✓</span>Answer</div>
+        <nav class="nav">
+          <button class="nav-item active" data-tab="dashboard">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"
+              />
+            </svg>
+            Dashboard
+          </button>
+          <button class="nav-item" data-tab="chat">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M4 4h16v12H5.17L4 17.17V4zm0-2a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4z"
+              />
+            </svg>
+            Ask Knowledge Base
+          </button>
+          <button class="nav-item" data-tab="search">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19l-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+              />
+            </svg>
+            Semantic Search
+          </button>
+          <button class="nav-item" data-tab="library">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z" />
+            </svg>
+            Knowledge Library
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            title="Toggle dark mode"
+          >
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"
+              />
+            </svg>
+            <span>Toggle theme</span>
+          </button>
+          <div id="status-pill" class="status-pill" title="System status">
+            <span class="dot"></span>
+            <span id="status-text">Checking...</span>
           </div>
         </div>
+      </aside>
 
-        <div class="panel">
-          <h2>Quick Upload</h2>
-          <p class="muted">Upload PDF, Markdown, TXT, or Word documents to add them to the knowledge base.</p>
-          <div id="dropzone-dashboard" class="dropzone">
-            <input type="file" id="file-input-dashboard" accept=".pdf,.md,.markdown,.txt,.docx" hidden />
-            <svg class="icon-large" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5l5 5M5 20h14"/></svg>
-            <p><strong>Click to upload</strong> or drag and drop</p>
-            <p class="muted small">PDF, MD, TXT, DOCX — up to 25 MB</p>
-          </div>
-          <div id="upload-status-dashboard" class="upload-status"></div>
-        </div>
-      </section>
+      <main class="content">
+        <!-- Dashboard -->
+        <section id="tab-dashboard" class="tab active">
+          <header class="tab-header">
+            <h1>Dashboard</h1>
+            <p>Overview of your organization's knowledge base.</p>
+          </header>
 
-      <!-- Chat -->
-      <section id="tab-chat" class="tab">
-        <header class="tab-header">
-          <h1>Ask the Knowledge Base</h1>
-          <p>Get grounded answers with source citations from your internal documentation.</p>
-        </header>
-
-        <div class="chat-container">
-          <div id="chat-messages" class="chat-messages">
-            <div class="chat-empty">
-              <svg class="icon-large" viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4z"/></svg>
-              <p>Ask a question about your organization's documents.</p>
-              <p class="muted small">Example: "What is our remote work policy?"</p>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="stat-documents">0</div>
+              <div class="stat-label">Documents Indexed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-chunks">0</div>
+              <div class="stat-label">Total Chunks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-model">-</div>
+              <div class="stat-label">Generation Model</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="stat-vector">-</div>
+              <div class="stat-label">Vector Store</div>
             </div>
           </div>
-          <form id="chat-form" class="chat-input-row">
-            <input type="text" id="chat-input" placeholder="Ask a question…" autocomplete="off" required />
-            <button type="submit" id="chat-send">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
-            </button>
+
+          <div class="panel">
+            <h2>RAG Pipeline</h2>
+            <div class="pipeline">
+              <div class="pipeline-step"><span>1</span>Loader</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step"><span>2</span>Chunker</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step"><span>3</span>Embeddings</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step"><span>4</span>Indexer</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step"><span>5</span>Retriever</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step"><span>6</span>Generator</div>
+              <div class="pipeline-arrow">-></div>
+              <div class="pipeline-step final"><span>✓</span>Answer</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Quick Upload</h2>
+            <p class="muted">
+              Upload PDF, Markdown, TXT, or Word documents to add them to the
+              knowledge base.
+            </p>
+            <div id="dropzone-dashboard" class="dropzone">
+              <input
+                type="file"
+                id="file-input-dashboard"
+                accept=".pdf,.md,.markdown,.txt,.docx"
+                hidden
+              />
+              <svg class="icon-large" viewBox="0 0 24 24">
+                <path d="M12 16V4m0 0L7 9m5-5l5 5M5 20h14" />
+              </svg>
+              <p><strong>Click to upload</strong> or drag and drop</p>
+              <p class="muted small">PDF, MD, TXT, DOCX - up to 25 MB</p>
+            </div>
+            <div id="upload-status-dashboard" class="upload-status"></div>
+          </div>
+        </section>
+
+        <!-- Chat -->
+        <section id="tab-chat" class="tab">
+          <header class="tab-header">
+            <h1>Ask the Knowledge Base</h1>
+            <p>
+              Get grounded answers with source citations from your internal
+              documentation.
+            </p>
+          </header>
+
+          <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+              <div class="chat-empty">
+                <svg class="icon-large" viewBox="0 0 24 24">
+                  <path d="M4 4h16v12H5.17L4 17.17V4z" />
+                </svg>
+                <p>Ask a question about your organization's documents.</p>
+                <p class="muted small">
+                  Example: "What is our remote work policy?"
+                </p>
+              </div>
+            </div>
+            <form id="chat-form" class="chat-input-row">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask a question..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" id="chat-send">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
+                </svg>
+              </button>
+            </form>
+            <div class="chat-controls">
+              <label class="checkbox-row">
+                <input type="checkbox" id="chat-stream-toggle" checked />
+                Stream response
+              </label>
+              <button id="chat-clear" class="link-button" type="button">
+                Clear conversation
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Semantic Search -->
+        <section id="tab-search" class="tab">
+          <header class="tab-header">
+            <h1>Semantic Search</h1>
+            <p>
+              Search the raw vector index directly - no language model involved.
+            </p>
+          </header>
+
+          <form id="search-form" class="search-row">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search documents..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Search</button>
           </form>
-          <div class="chat-controls">
-            <label class="checkbox-row">
-              <input type="checkbox" id="chat-stream-toggle" checked />
-              Stream response
-            </label>
-            <button id="chat-clear" class="link-button" type="button">Clear conversation</button>
+          <div id="search-meta" class="muted small"></div>
+          <div id="search-results" class="search-results"></div>
+        </section>
+
+        <!-- Library -->
+        <section id="tab-library" class="tab">
+          <header class="tab-header">
+            <h1>Knowledge Library</h1>
+            <p>Manage the documents powering your knowledge base.</p>
+          </header>
+
+          <div class="library-toolbar">
+            <div id="dropzone-library" class="dropzone small">
+              <input
+                type="file"
+                id="file-input-library"
+                accept=".pdf,.md,.markdown,.txt,.docx"
+                hidden
+              />
+              <span><strong>Upload document</strong></span>
+            </div>
+            <button id="reindex-button" class="secondary-button">
+              Reindex All Documents
+            </button>
           </div>
-        </div>
-      </section>
+          <div id="upload-status-library" class="upload-status"></div>
 
-      <!-- Semantic Search -->
-      <section id="tab-search" class="tab">
-        <header class="tab-header">
-          <h1>Semantic Search</h1>
-          <p>Search the raw vector index directly — no language model involved.</p>
-        </header>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Chunks</th>
+                <th>Size</th>
+                <th>Uploaded</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="doc-table-body">
+              <tr>
+                <td colspan="7" class="muted">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
 
-        <form id="search-form" class="search-row">
-          <input type="text" id="search-input" placeholder="Search documents…" autocomplete="off" required />
-          <button type="submit">Search</button>
-        </form>
-        <div id="search-meta" class="muted small"></div>
-        <div id="search-results" class="search-results"></div>
-      </section>
-
-      <!-- Library -->
-      <section id="tab-library" class="tab">
-        <header class="tab-header">
-          <h1>Knowledge Library</h1>
-          <p>Manage the documents powering your knowledge base.</p>
-        </header>
-
-        <div class="library-toolbar">
-          <div id="dropzone-library" class="dropzone small">
-            <input type="file" id="file-input-library" accept=".pdf,.md,.markdown,.txt,.docx" hidden />
-            <span><strong>Upload document</strong></span>
-          </div>
-          <button id="reindex-button" class="secondary-button">Reindex All Documents</button>
-        </div>
-        <div id="upload-status-library" class="upload-status"></div>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th>Document</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th>Chunks</th>
-              <th>Size</th>
-              <th>Uploaded</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="doc-table-body">
-            <tr><td colspan="7" class="muted">Loading…</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
-  </div>
-
-  <script src="/static/js/app.js"></script>
-</body>
+    <script src="/static/js/app.js"></script>
+  </body>
 </html>

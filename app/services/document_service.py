@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import hashlib
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import UploadFile
 
 from app.core.config import Settings
-from app.core.exceptions import DocumentNotFoundError, FileTooLargeError, UnsupportedFileTypeError
+from app.core.exceptions import FileTooLargeError
 from app.core.logging_config import get_logger
 from app.domain.models import Document, DocumentStatus
 from app.repositories.document_repository import DocumentRepository
@@ -90,9 +91,8 @@ class DocumentService:
 
         document.status = DocumentStatus.INDEXED
         document.chunk_count = len(chunks)
-        from datetime import datetime, timezone
 
-        document.indexed_at = datetime.now(timezone.utc)
+        document.indexed_at = datetime.now(UTC)
         self._repository.update(document)
         logger.info("Indexed document '%s' with %d chunks", document.original_filename, len(chunks))
 
@@ -140,9 +140,8 @@ class DocumentService:
                 document.chunk_count = len(chunks)
                 document.status = DocumentStatus.INDEXED
                 document.error_message = None
-                from datetime import datetime, timezone
 
-                document.indexed_at = datetime.now(timezone.utc)
+                document.indexed_at = datetime.now(UTC)
                 self._repository.update(document)
                 total_chunks += len(chunks)
             except Exception as exc:  # noqa: BLE001

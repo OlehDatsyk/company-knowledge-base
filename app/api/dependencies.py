@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from app.core.config import Settings, get_settings
+from app.core.config import get_settings
 from app.repositories.conversation_repository import ConversationRepository
 from app.repositories.database import create_db_engine, create_session_factory, init_db
 from app.repositories.document_repository import DocumentRepository

@@ -390,6 +390,9 @@ The test suite is designed to run **without a real OpenAI API key**:
 - `test_health.py` - integration tests for health/readiness and dashboard serving
 - `test_documents.py` - validation and not-found paths that don't require embeddings
 
+GitHub Actions runs `ruff check .` (rules in `pyproject.toml`) and the test suite
+on every push to `main` and every pull request.
+
 Tests that exercise real embedding/generation calls are intentionally excluded from CI by default; run them manually against a configured `.env` if you want end-to-end coverage against the live OpenAI API.
 
 ---

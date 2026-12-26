@@ -85,7 +85,7 @@ class DocumentService:
         document.status = DocumentStatus.PROCESSING
         self._repository.update(document)
 
-        pages = self._loader.load(file_path, document.document_type)
+        pages = self._loader.load(file_path, document.document_type, document.original_filename)
         chunks = self._chunker.chunk_document(document, pages)
         self._vector_store.add_chunks(chunks)
 
@@ -134,7 +134,7 @@ class DocumentService:
                 continue
 
             try:
-                pages = self._loader.load(file_path, document.document_type)
+                pages = self._loader.load(file_path, document.document_type, document.original_filename)
                 chunks = self._chunker.chunk_document(document, pages)
                 all_chunks.extend(chunks)
                 document.chunk_count = len(chunks)

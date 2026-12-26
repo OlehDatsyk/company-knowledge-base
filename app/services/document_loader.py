@@ -10,12 +10,15 @@ available.
 """
 from __future__ import annotations
 
+import zipfile
 from pathlib import Path
 
 from docx import Document as DocxDocument
+from docx.opc.exceptions import PackageNotFoundError
 from pypdf import PdfReader
+from pypdf.errors import DependencyError, FileNotDecryptedError, PdfReadError
 
-from app.core.exceptions import EmptyDocumentError, UnsupportedFileTypeError
+from app.core.exceptions import EmptyDocumentError, UnreadableDocumentError, UnsupportedFileTypeError
 from app.core.logging_config import get_logger
 from app.domain.models import DocumentType
 
@@ -41,20 +44,36 @@ def resolve_document_type(filename: str) -> DocumentType:
 class DocumentLoader:
     """Extracts raw text (with page numbers, where applicable) from a file."""
 
-    def load(self, file_path: Path, document_type: DocumentType) -> list[tuple[str, int | None]]:
-        """Return a list of (text, page_number) pairs for the given file."""
-        logger.info("Loading document: %s (type=%s)", file_path.name, document_type.value)
+    def load(
+        self, file_path: Path, document_type: DocumentType, display_name: str | None = None
+    ) -> list[tuple[str, int | None]]:
+        """Return a list of (text, page_number) pairs for the given file.
 
-        if document_type == DocumentType.PDF:
-            pages = self._load_pdf(file_path)
-        elif document_type == DocumentType.DOCX:
-            pages = self._load_docx(file_path)
-        else:
-            pages = self._load_plain_text(file_path)
+        `display_name` is the name the user uploaded the file as; errors use
+        it instead of the checksum-prefixed name the file is stored under.
+        """
+        name = display_name or file_path.name
+        logger.info("Loading document: %s (type=%s)", name, document_type.value)
+
+        try:
+            if document_type == DocumentType.PDF:
+                pages = self._load_pdf(file_path)
+            elif document_type == DocumentType.DOCX:
+                pages = self._load_docx(file_path)
+            else:
+                pages = self._load_plain_text(file_path)
+        except FileNotDecryptedError as exc:
+            raise UnreadableDocumentError(
+                name, "the PDF is password-protected. Remove the password and upload it again."
+            ) from exc
+        except (PdfReadError, DependencyError) as exc:
+            raise UnreadableDocumentError(name, f"it is not a valid PDF ({exc}).") from exc
+        except (PackageNotFoundError, zipfile.BadZipFile) as exc:
+            raise UnreadableDocumentError(name, "it is not a valid Word (.docx) document.") from exc
 
         combined_text = "\n".join(text for text, _ in pages).strip()
         if not combined_text:
-            raise EmptyDocumentError(file_path.name)
+            raise EmptyDocumentError(name)
 
         return pages
 

@@ -53,6 +53,13 @@ class EmptyDocumentError(KnowledgeBaseError):
         super().__init__(f"No extractable text was found in '{filename}'.", status_code=422)
 
 
+class UnreadableDocumentError(KnowledgeBaseError):
+    """Raised when an uploaded file is corrupt, truncated or password-protected."""
+
+    def __init__(self, filename: str, reason: str) -> None:
+        super().__init__(f"'{filename}' could not be read: {reason}", status_code=422)
+
+
 class VectorStoreError(KnowledgeBaseError):
     """Raised when the vector store cannot be read, written, or queried."""
 
